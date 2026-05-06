@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<div id="toast-container"></div>
+<div class="page">
+
+  <%- include('partials/logo') %>
+
+  <div class="card">
+    <div class="profile-header">
+      <div class="avatar"><%= (user.username || '?')[0].toUpperCase() %></div>
+      <div>
+        <div class="profile-name">@<%= user.username || '—' %></div>
+        <div class="profile-email"><%= user.email || '—' %></div>
+        <div class="status-badge">
+          <span class="status-dot"></span> Active Session
+        </div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-row">
+        <span class="info-key">User ID</span>
+        <span class="info-val muted"><%= (user._id || user.id || '—').toString().substring(0,20) %>…</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Username</span>
+        <span class="info-val">@<%= user.username || '—' %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Email</span>
+        <span class="info-val"><%= user.email || '—' %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Role</span>
+        <span class="role-pill"><%= user.role || '—' %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Email Verified</span>
+        <span class="info-val <%= user.isEmailVerified ? 'verified' : 'unverified' %>">
+          <%= user.isEmailVerified ? '✓ Verified' : '✗ Not Verified' %>
+        </span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="btn btn-ghost" id="logout-btn">Sign Out</button>
+  </div>
+</div>
+
+<script src="/js/toast.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
